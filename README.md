@@ -1,31 +1,32 @@
 # 🧿 Language Learning — Full Stack MVP
 
-Aplicación Full Stack desarrollada como proyecto final de **ThePower**.
+[¿Quieres leer este README en español?](./README.es.md)
 
-El proyecto es un **MVP de una plataforma de estudio de idiomas orientada al usuario estudiante**. Permite registrarse e iniciar sesión, seleccionar un idioma y un curso, navegar por sus unidades y realizar actividades de estudio con contenido almacenado en MongoDB.
+A full stack application developed as a final project for **ThePower**.
 
-Actualmente incluye una actividad funcional de **conjugación de verbos portugueses** y seguimiento persistente del progreso del estudiante. Los catálogos muestran únicamente idiomas, cursos y unidades que tienen ejercicios asociados; el contenido preparado sin ejercicios permanece oculto hasta estar disponible.
+This MVP is a language-learning platform designed for students. Users can register and log in, choose a language and course, explore course units, and complete study activities backed by MongoDB.
 
-> Documentación: 
-> - [README](./README.md)
-> - [Notas de desarrollo](./docs/notas_desarrollo.md)
-> - [Justificación de requisitos](./docs/justificacion-requisitos.md)
-> - [Correcciones tras el feedback](./docs/fix_feedback.md)
+The app currently includes a working **Portuguese verb conjugation exercise** and persistent student progress tracking. Catalogs display only languages, courses, and units with available exercises. Prepared content without exercises stays hidden until it is ready.
+
+> Documentation is currently available in Spanish.
+> - [Development notes](./docs/notas_desarrollo.md)
+> - [Requirements rationale](./docs/justificacion-requisitos.md)
+> - [Post-feedback fixes](./docs/fix_feedback.md)
 
 ---
 
-## Demo y repositorios
+## Demo and Repositories
 
 | | Frontend | Backend |
 |---|---|---|
-| **Vercel** | [Aplicación](https://fullstack-project-frontend-amber.vercel.app/) | [Vercel API / Healthcheck](https://fullstack-project-backend-bice.vercel.app/) |
+| **Vercel** | [Application](https://fullstack-project-frontend-amber.vercel.app/) | [API / Health check](https://fullstack-project-backend-bice.vercel.app/) |
 | **GitHub** | [fullstack-project-frontend](https://github.com/candytale55/fullstack-project-frontend) | [fullstack-project-backend](https://github.com/candytale55/fullstack-project-backend) |
 
-El frontend y el backend están desplegados de forma independiente en **Vercel** y se comunican mediante una API REST. También funciona en local.
+The frontend and backend are deployed independently on **Vercel** and communicate through a REST API. The project also runs locally.
 
 ---
 
-## Flujo principal del MVP
+## Main MVP Flow
 
 ```text
 Register / Login
@@ -39,52 +40,52 @@ Register / Login
    Exercise
 ```
 
-El ejercicio de conjugación permite seleccionar el número de preguntas, responder, recibir feedback inmediato y repetir o finalizar la sesión. Al finalizar, guarda la actividad con la zona horaria del navegador para actualizar el progreso y el mapa de actividad.
+In the conjugation exercise, students choose how many questions to answer, submit responses, get immediate feedback, and repeat or finish the session. When they finish, the app saves the activity using the browser's time zone to update their progress and activity map.
 
 ---
 
 ## Screenshots
 
-### Autenticación
+### Authentication
 
 | Register | Login |
 |---|---|
 | ![Register Screenshot](./docs/shots/scsh-01-register.png) | ![Login Screenshot](./docs/shots/scsh-02-login.png) |
 
-### Idiomas y cursos
+### Languages and Courses
 
-| Idiomas | Cursos |
+| Languages | Courses |
 |---|---|
 | ![Languages Screenshot](./docs/shots/scsh-03-languages.png) | ![Courses Screenshot](./docs/shots/scsh-04-courses.png) |
 
-### Curso y unidades
+### Course and Units
 
-| Curso | Unidades |
+| Course | Units |
 |---|---|
 | ![Course Screenshot](./docs/shots/scsh-05-course.png) | ![Units Screenshot](./docs/shots/scsh-06-units.png) |
 
-### Ejercicio de conjugación
+### Conjugation Exercise
 
-| Inicio | Respuesta | Final |
+| Start | Answer | Finish |
 |---|---|---|
 | ![Start Exercise Screenshot](./docs/shots/scsh-07-1-exercise-start.png) | ![Answer Exercise Screenshot](./docs/shots/scsh-07-2-exercise-answer.png) | ![End Exercise Screenshot](./docs/shots/scsh-07-3-end.png) |
 
-### Dashboard actual
+### Current Dashboard
 
 ![Dashboard Screenshot](./docs/shots/scsh-08-dashboard.png)
 
 ---
 
-## Tecnologías principales
+## Core Technologies
 
-**Frontend:** React, TypeScript, Vite, React Router y CSS Modules.  
-**Backend:** Node.js, Express, TypeScript, MongoDB y Mongoose.
+**Frontend:** React, TypeScript, Vite, React Router, and CSS Modules.
+**Backend:** Node.js, Express, TypeScript, MongoDB, and Mongoose.
 
-Más detalles técnicos: [notas_desarrollo.md](./docs/notas_desarrollo.md).
+For technical details, see the [development notes](./docs/notas_desarrollo.md).
 
 ---
 
-## Ejecución local
+## Run Locally
 
 ### 1. Backend
 
@@ -94,7 +95,7 @@ cd fullstack-project-backend
 npm install
 ```
 
-Crear `.env` a partir de `.env.example`:
+Create a `.env` file based on `.env.example`:
 
 ```env
 PORT=3000
@@ -103,20 +104,20 @@ JWT_SECRET=
 FRONTEND_URL=http://localhost:5173
 ```
 
-Cargar los datos iniciales **en este orden**:
+Load the initial data **in this order**:
 
 ```bash
 npm run seed:all
 npm run seed:ptverbs
 ```
 
-Iniciar el servidor:
+Start the server:
 
 ```bash
 npm run dev
 ```
 
-Backend local:
+The local backend runs at:
 
 ```text
 http://localhost:3000
@@ -130,30 +131,30 @@ cd fullstack-project-frontend
 npm install
 ```
 
-Crear `.env` a partir de `.env.example`:
+Create a `.env` file based on `.env.example`:
 
 ```env
 VITE_API_URL=http://localhost:3000
 ```
 
-Iniciar:
+Start the app:
 
 ```bash
 npm run dev
 ```
 
-Frontend local:
+The local frontend runs at:
 
 ```text
 http://localhost:5173
 ```
 
-Las variables privadas no se almacenan en los repositorios. Los archivos `.env.example` sirven como referencia para la configuración. Incluí las variables que utilicé en el mensaje con la entrega del proyecto. 
+Private environment variables are not stored in the repositories. The `.env.example` files provide a configuration template. The project handoff included the variable values used for deployment.
 
 ---
 
-## Estado
+## Status
 
-**MVP funcional**, enfocado en demostrar el flujo Full Stack principal del usuario estudiante (y pasar el curso).
+**Functional MVP** focused on demonstrating the core full stack student experience.
 
-Para detalles de arquitectura, seeds, autenticación, API, base de datos y decisiones de implementación, consultar [notas_desarrollo.md](./docs/notas_desarrollo.md).
+For details on architecture, seed scripts, authentication, the API, database, and implementation decisions, see the [development notes](./docs/notas_desarrollo.md).
