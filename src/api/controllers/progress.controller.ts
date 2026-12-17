@@ -2,6 +2,7 @@
 
 import type { Request, Response } from "express";
 import mongoose from "mongoose";
+import Course from "../models/Course.model";
 import Progress from "../models/Progress.model";
 
 /* ------------------------------------- */
@@ -148,10 +149,19 @@ const saveStudySession = async (
             throw error;
         }
 
-        // This single atomic update prevents concurrent sessions from losing counter
-        // increments. `$addToSet` also makes the calendar-day list idempotent.
-        // `$addToSet` makes a repeated completion request harmless instead of adding
-        // the same exercise id to completedExercises more than once.
+        const course = await Course.findById(req.params.courseId)
+            .select("units._id")
+            .lean();
+
+        if (!course) {
+            return res.status(404).json({ error: "Course not found" });
+        }
+
+        if (unitId && !course.units?.some((unit) => unit._id?.equals(unitId))) {
+            return res.status(400).json({ error: "Unit does not belong to the course" });
+        }
+
+        // Increment the session counters atomically and record each study day once.
         const progress = await Progress.findOneAndUpdate(
             {
                 user: req.user._id,

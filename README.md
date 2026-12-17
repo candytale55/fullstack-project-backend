@@ -6,7 +6,7 @@ A full stack application developed as a final project for **ThePower**.
 
 This MVP is a language-learning platform designed for students. Users can register and log in, choose a language and course, explore course units, and complete study activities backed by MongoDB.
 
-The app currently includes a working **Portuguese verb conjugation exercise** and persistent student progress tracking. Catalogs display only languages, courses, and units with available exercises. Prepared content without exercises stays hidden until it is ready.
+The app currently includes **Portuguese verb conjugation and vocabulary practice** and persistent student progress tracking. Catalogs display only languages, courses, and units with available exercises. Prepared content without exercises stays hidden until it is ready.
 
 > Documentation is currently available in Spanish.
 > - [Development notes](./docs/notas_desarrollo.md)
@@ -87,29 +87,32 @@ For technical details, see the [development notes](./docs/notas_desarrollo.md).
 
 ## Run Locally
 
+Use Node.js 24 for both repositories. Use a fresh development database for the seed data.
+
 ### 1. Backend
 
 ```bash
 git clone https://github.com/candytale55/fullstack-project-backend.git
 cd fullstack-project-backend
-npm install
+npm ci
 ```
 
 Create a `.env` file based on `.env.example`:
 
 ```env
 PORT=3000
-MONGO_URI=
-JWT_SECRET=
+MONGO_URI=mongodb://127.0.0.1:27017/language_learning_dev
+JWT_SECRET=<your-local-secret>
 FRONTEND_URL=http://localhost:5173
 ```
 
-Load the initial data **in this order**:
+Set the three `CLOUDINARY_*` values from the backend template when seeding vocabulary with images. Then load the initial data once:
 
 ```bash
 npm run seed:all
-npm run seed:ptverbs
 ```
+
+The full seed includes Portuguese conjugations and creates the demo users required for the course project, including an administrator. Run it against a development or test database. Use `npm run seed:ptverbs` separately only when you need to load conjugations into an already configured catalog.
 
 Start the server:
 
@@ -128,7 +131,7 @@ http://localhost:3000
 ```bash
 git clone https://github.com/candytale55/fullstack-project-frontend.git
 cd fullstack-project-frontend
-npm install
+npm ci
 ```
 
 Create a `.env` file based on `.env.example`:
