@@ -4,7 +4,7 @@ Aplicación Full Stack desarrollada como proyecto final de **ThePower**.
 
 El proyecto es un **MVP de una plataforma de estudio de idiomas orientada al usuario estudiante**. Permite registrarse e iniciar sesión, seleccionar un idioma y un curso, navegar por sus unidades y realizar actividades de estudio con contenido almacenado en MongoDB.
 
-Actualmente incluye una actividad funcional de **conjugación de verbos portugueses** y seguimiento persistente del progreso del estudiante. Los catálogos muestran únicamente idiomas, cursos y unidades que tienen ejercicios asociados; el contenido preparado sin ejercicios permanece oculto hasta estar disponible.
+Actualmente incluye actividades de **conjugación de verbos portugueses y práctica de vocabulario** y seguimiento persistente del progreso del estudiante. Los catálogos muestran únicamente idiomas, cursos y unidades que tienen ejercicios asociados; el contenido preparado sin ejercicios permanece oculto hasta estar disponible.
 
 > Documentación: 
 > - [README](./README.md)
@@ -86,29 +86,32 @@ Más detalles técnicos: [notas_desarrollo.md](./docs/notas_desarrollo.md).
 
 ## Ejecución local
 
+Usa Node.js 24 en ambos repositorios y una base de datos de desarrollo nueva para cargar los datos iniciales.
+
 ### 1. Backend
 
 ```bash
 git clone https://github.com/candytale55/fullstack-project-backend.git
 cd fullstack-project-backend
-npm install
+npm ci
 ```
 
 Crear `.env` a partir de `.env.example`:
 
 ```env
 PORT=3000
-MONGO_URI=
-JWT_SECRET=
+MONGO_URI=mongodb://127.0.0.1:27017/language_learning_dev
+JWT_SECRET=<tu-clave-local>
 FRONTEND_URL=http://localhost:5173
 ```
 
-Cargar los datos iniciales **en este orden**:
+Configura las tres variables `CLOUDINARY_*` de la plantilla del backend si vas a cargar vocabulario con imágenes. Carga los datos iniciales una sola vez:
 
 ```bash
 npm run seed:all
-npm run seed:ptverbs
 ```
+
+El seed completo incluye las conjugaciones y crea los usuarios de demostración requeridos por el proyecto, incluida una cuenta administradora. Ejecútalo en una base de datos de desarrollo o de pruebas. Usa `npm run seed:ptverbs` por separado solo cuando necesites cargar conjugaciones en un catálogo ya configurado.
 
 Iniciar el servidor:
 
@@ -127,7 +130,7 @@ http://localhost:3000
 ```bash
 git clone https://github.com/candytale55/fullstack-project-frontend.git
 cd fullstack-project-frontend
-npm install
+npm ci
 ```
 
 Crear `.env` a partir de `.env.example`:
